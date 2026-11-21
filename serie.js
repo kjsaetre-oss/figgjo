@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-11-14",
+ "oppdatert": "2026-11-21",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -632,14 +632,14 @@ const SERIE = {
    "tabell": [
     {
      "plass": "1",
-     "lag": "Varhaug",
-     "k": "3",
-     "v": "3",
+     "lag": "Skjoldar",
+     "k": "5",
+     "v": "4",
      "u": "0",
-     "t": "0",
-     "kamper": "25-5",
-     "sett": "78-24",
-     "p": "6"
+     "t": "1",
+     "kamper": "43-7",
+     "sett": "138-40",
+     "p": "8"
     },
     {
      "plass": "2",
@@ -654,14 +654,14 @@ const SERIE = {
     },
     {
      "plass": "3",
-     "lag": "Skjoldar",
-     "k": "3",
-     "v": "2",
+     "lag": "Varhaug",
+     "k": "4",
+     "v": "3",
      "u": "0",
      "t": "1",
-     "kamper": "24-6",
-     "sett": "81-31",
-     "p": "4"
+     "kamper": "26-14",
+     "sett": "85-51",
+     "p": "6"
     },
     {
      "plass": "4",
@@ -677,12 +677,12 @@ const SERIE = {
     {
      "plass": "5",
      "lag": "Figgjo 5",
-     "k": "2",
+     "k": "3",
      "v": "1",
      "u": "0",
-     "t": "1",
-     "kamper": "8-12",
-     "sett": "29-40",
+     "t": "2",
+     "kamper": "8-22",
+     "sett": "31-70",
      "p": "2"
     },
     {
@@ -813,14 +813,14 @@ const SERIE = {
    "tabell": [
     {
      "plass": "1",
-     "lag": "Varhaug",
-     "k": "3",
-     "v": "3",
+     "lag": "Skjoldar",
+     "k": "5",
+     "v": "4",
      "u": "0",
-     "t": "0",
-     "kamper": "25-5",
-     "sett": "78-24",
-     "p": "6"
+     "t": "1",
+     "kamper": "43-7",
+     "sett": "138-40",
+     "p": "8"
     },
     {
      "plass": "2",
@@ -835,14 +835,14 @@ const SERIE = {
     },
     {
      "plass": "3",
-     "lag": "Skjoldar",
-     "k": "3",
-     "v": "2",
+     "lag": "Varhaug",
+     "k": "4",
+     "v": "3",
      "u": "0",
      "t": "1",
-     "kamper": "24-6",
-     "sett": "81-31",
-     "p": "4"
+     "kamper": "26-14",
+     "sett": "85-51",
+     "p": "6"
     },
     {
      "plass": "4",
@@ -858,12 +858,12 @@ const SERIE = {
     {
      "plass": "5",
      "lag": "Figgjo 5",
-     "k": "2",
+     "k": "3",
      "v": "1",
      "u": "0",
-     "t": "1",
-     "kamper": "8-12",
-     "sett": "29-40",
+     "t": "2",
+     "kamper": "8-22",
+     "sett": "31-70",
      "p": "2"
     },
     {
@@ -920,7 +920,7 @@ const SERIE = {
      "hjemme": "Figgjo 5",
      "borte": "Skjoldar",
      "sted": "Figgjohallen",
-     "resultat": ""
+     "resultat": "0-10"
     },
     {
      "dato": "2026-11-28",

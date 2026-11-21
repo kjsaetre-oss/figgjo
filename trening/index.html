@@ -26432,7 +26432,7 @@ function getExercisePR(exerciseName) {
     var P = window.vkPlayerData ? window.vkPlayerData() : null; if (!P) return null;
     var from = dv(mon), to = dv(new Date()), sum = 0;
     P.log.forEach(function (l) { if (l.date >= from && l.date <= to) sum += Number(l.min) || 0; });
-    P.tasks.forEach(function (t) { var mn = t.tournament ? 300 : mins(t.time, t.endTime); (t.doneDates || []).forEach(function (d) { if (d >= from && d <= to) sum += mn; }); });
+    P.tasks.forEach(function (t) { var mn = t.teamMatch ? 150 : t.tournament ? 300 : mins(t.time, t.endTime); (t.doneDates || []).forEach(function (d) { if (d >= from && d <= to) sum += mn; }); });
     P.programs.forEach(function (p) { (p.completedDates || []).forEach(function (d) { if (d >= from && d <= to) { var sl = p.sessionLog && p.sessionLog[d]; sum += sl && sl.min ? Number(sl.min) : 30; } }); });
     return sum;
   }
@@ -26553,7 +26553,8 @@ window.vkTeamMatchTasks = function () {
     var vi = nr(k.hjemme) === t, mot = vi ? k.borte : k.hjemme;
     var kl = String(k.kl || "").replace(".", ":"), ok = /^\d{1,2}:\d{2}$/.test(kl);
     var hm = ok ? kl.split(":").map(Number) : null;
-    var slutt = hm ? String((hm[0] + 3) % 24).padStart(2, "0") + ":" + String(hm[1]).padStart(2, "0") : "";
+    var em = hm ? hm[0] * 60 + hm[1] + 150 : 0;   // en lagkamp teller som 2,5 timer bordtennis
+    var slutt = hm ? String(Math.floor(em / 60) % 24).padStart(2, "0") + ":" + String(em % 60).padStart(2, "0") : "";
     var slug = (k.dato + "-" + k.hjemme + "-" + k.borte).toLowerCase().replace(/[æ]/g, "ae").replace(/[ø]/g, "o").replace(/[å]/g, "a").replace(/[^a-z0-9]+/g, "-").slice(0, 80);
     return { id: "lag-" + slug, fromCoach: true, kind: "habit", sportType: "bordtennis", photo: "bordtennis",
       teamMatch: { lag: "Figgjo " + t, hjemme: k.hjemme, borte: k.borte },
@@ -26607,7 +26608,7 @@ window.vkTeamMatchTasks = function () {
     var P = window.vkPlayerData ? window.vkPlayerData() : null; if (!P) return null;
     var out = P.log.map(function (l) { return { date: l.date, min: Number(l.min) || 0, type: FYS[l.type] ? "fysisk" : (l.type || "annet"), title: l.title || "", own: true, id: l.id, note: l.note || "" }; });
     P.tasks.forEach(function (t) {
-      var min = t.tournament ? 300 : mins(t.time, t.endTime);   // en turnering teller som 5 timer bordtennis
+      var min = t.teamMatch ? 150 : t.tournament ? 300 : mins(t.time, t.endTime);   // en turnering teller som 5 timer bordtennis, en lagkamp 2,5 timer
       if (!min) return;
       var ST = { bordtennis: "bordtennis", fysisk: "fysisk", annen: "annet", turnering: "kamp" };
       var ty = t.tournament ? "kamp" : ST[t.sportType] || (t.photo === "bordtennis" ? "bordtennis" : (t.photo === "styrke" || t.photo === "utholdenhet" || t.photo === "toying") ? "fysisk" : "annet");
