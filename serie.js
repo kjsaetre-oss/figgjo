@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-11-21",
+ "oppdatert": "2026-11-22",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -425,16 +425,27 @@ const SERIE = {
     {
      "plass": "1",
      "lag": "Lye",
-     "k": "2",
-     "v": "2",
+     "k": "3",
+     "v": "3",
      "u": "0",
      "t": "0",
-     "kamper": "14-6",
-     "sett": "49-26",
-     "p": "4"
+     "kamper": "21-9",
+     "sett": "72-42",
+     "p": "6"
     },
     {
      "plass": "2",
+     "lag": "Figgjo 3",
+     "k": "3",
+     "v": "2",
+     "u": "0",
+     "t": "1",
+     "kamper": "18-12",
+     "sett": "67-52",
+     "p": "4"
+    },
+    {
+     "plass": "3",
      "lag": "Stord 6",
      "k": "3",
      "v": "1",
@@ -445,18 +456,18 @@ const SERIE = {
      "p": "4"
     },
     {
-     "plass": "3",
+     "plass": "4",
      "lag": "Stavanger 2",
      "k": "3",
      "v": "1",
      "u": "1",
      "t": "1",
-     "kamper": "13-17",
-     "sett": "56-64",
+     "kamper": "16-19",
+     "sett": "65-70",
      "p": "3"
     },
     {
-     "plass": "4",
+     "plass": "5",
      "lag": "Stord 4",
      "k": "1",
      "v": "1",
@@ -467,47 +478,36 @@ const SERIE = {
      "p": "2"
     },
     {
-     "plass": "5",
-     "lag": "Figgjo 3",
-     "k": "2",
+     "plass": "6",
+     "lag": "Randaberg",
+     "k": "4",
      "v": "1",
      "u": "0",
-     "t": "1",
-     "kamper": "11-9",
-     "sett": "42-39",
+     "t": "3",
+     "kamper": "17-23",
+     "sett": "65-86",
      "p": "2"
     },
     {
-     "plass": "6",
+     "plass": "7",
      "lag": "Haugesund 3",
-     "k": "1",
+     "k": "2",
      "v": "0",
      "u": "1",
-     "t": "0",
-     "kamper": "5-5",
-     "sett": "16-19",
+     "t": "1",
+     "kamper": "10-15",
+     "sett": "35-53",
      "p": "1"
     },
     {
-     "plass": "7",
-     "lag": "Stord 5",
-     "k": "1",
-     "v": "0",
-     "u": "0",
-     "t": "1",
-     "kamper": "2-8",
-     "sett": "14-26",
-     "p": "0"
-    },
-    {
      "plass": "8",
-     "lag": "Randaberg",
+     "lag": "Stord 5",
      "k": "3",
      "v": "0",
      "u": "0",
      "t": "3",
-     "kamper": "11-19",
-     "sett": "46-66",
+     "kamper": "9-21",
+     "sett": "50-68",
      "p": "0"
     }
    ],
@@ -534,7 +534,7 @@ const SERIE = {
      "hjemme": "Figgjo 3",
      "borte": "Haugesund 3",
      "sted": "Stavangerhallen",
-     "resultat": ""
+     "resultat": "7-3"
     },
     {
      "dato": "2026-11-29",
