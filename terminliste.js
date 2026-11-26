@@ -1,6 +1,6 @@
 /* Hovedterminlisten fra bordtennis.no. Lages av oppdater-terminliste.py – ikke rediger for hånd. */
 const TERMINLISTE = {
- "oppdatert": "2026-11-22",
+ "oppdatert": "2026-11-26",
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
   {
@@ -149,6 +149,13 @@ const TERMINLISTE = {
    "tittel": "Regionscup nr. 2 - region sør",
    "sted": "Hokksund",
    "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/regionscup-nr.-2---region-sor/"
+  },
+  {
+   "id": "2027-02-07-apent-rankingstevne",
+   "dato": "2027-02-07",
+   "tittel": "Åpent Rankingstevne",
+   "sted": "Hokksund",
+   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/apent-rankingstevne/"
   },
   {
    "id": "2027-02-13-fornebu-lagturnering",
