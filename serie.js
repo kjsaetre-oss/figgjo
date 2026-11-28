@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-11-26",
+ "oppdatert": "2026-11-28",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -665,6 +665,17 @@ const SERIE = {
     },
     {
      "plass": "4",
+     "lag": "Lye 2",
+     "k": "4",
+     "v": "1",
+     "u": "1",
+     "t": "2",
+     "kamper": "15-25",
+     "sett": "59-84",
+     "p": "3"
+    },
+    {
+     "plass": "5",
      "lag": "Haugesund 4",
      "k": "5",
      "v": "1",
@@ -675,26 +686,15 @@ const SERIE = {
      "p": "3"
     },
     {
-     "plass": "5",
+     "plass": "6",
      "lag": "Figgjo 5",
-     "k": "3",
+     "k": "4",
      "v": "1",
      "u": "0",
-     "t": "2",
-     "kamper": "8-22",
-     "sett": "31-70",
+     "t": "3",
+     "kamper": "10-30",
+     "sett": "39-95",
      "p": "2"
-    },
-    {
-     "plass": "6",
-     "lag": "Lye 2",
-     "k": "3",
-     "v": "0",
-     "u": "1",
-     "t": "2",
-     "kamper": "7-23",
-     "sett": "34-76",
-     "p": "1"
     },
     {
      "plass": "7",
@@ -846,6 +846,17 @@ const SERIE = {
     },
     {
      "plass": "4",
+     "lag": "Lye 2",
+     "k": "4",
+     "v": "1",
+     "u": "1",
+     "t": "2",
+     "kamper": "15-25",
+     "sett": "59-84",
+     "p": "3"
+    },
+    {
+     "plass": "5",
      "lag": "Haugesund 4",
      "k": "5",
      "v": "1",
@@ -856,26 +867,15 @@ const SERIE = {
      "p": "3"
     },
     {
-     "plass": "5",
+     "plass": "6",
      "lag": "Figgjo 5",
-     "k": "3",
+     "k": "4",
      "v": "1",
      "u": "0",
-     "t": "2",
-     "kamper": "8-22",
-     "sett": "31-70",
+     "t": "3",
+     "kamper": "10-30",
+     "sett": "39-95",
      "p": "2"
-    },
-    {
-     "plass": "6",
-     "lag": "Lye 2",
-     "k": "3",
-     "v": "0",
-     "u": "1",
-     "t": "2",
-     "kamper": "7-23",
-     "sett": "34-76",
-     "p": "1"
     },
     {
      "plass": "7",
@@ -928,7 +928,7 @@ const SERIE = {
      "hjemme": "Lye 2",
      "borte": "Figgjo 5",
      "sted": "Lyehallen",
-     "resultat": ""
+     "resultat": "8-2"
     },
     {
      "dato": "2026-12-16",

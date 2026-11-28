@@ -1,6 +1,6 @@
 /* Hovedterminlisten fra bordtennis.no. Lages av oppdater-terminliste.py – ikke rediger for hånd. */
 const TERMINLISTE = {
- "oppdatert": "2026-11-26",
+ "oppdatert": "2026-11-28",
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
   {
@@ -9,13 +9,6 @@ const TERMINLISTE = {
    "tittel": "Trondheim Open",
    "sted": "Trondheim",
    "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/snt-sweden-star-trondheim-masters/"
-  },
-  {
-   "id": "2026-11-28-sjokoladecup",
-   "dato": "2026-11-28",
-   "tittel": "Sjokoladecup",
-   "sted": "Oslo",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/sjokoladecup/"
   },
   {
    "id": "2026-11-29-oslo-ranking-1",
