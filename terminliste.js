@@ -1,22 +1,8 @@
 /* Hovedterminlisten fra bordtennis.no. Lages av oppdater-terminliste.py – ikke rediger for hånd. */
 const TERMINLISTE = {
- "oppdatert": "2026-11-28",
+ "oppdatert": "2026-11-29",
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
-  {
-   "id": "2026-11-28-snt-sweden-star-trondheim-masters",
-   "dato": "2026-11-28",
-   "tittel": "Trondheim Open",
-   "sted": "Trondheim",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/snt-sweden-star-trondheim-masters/"
-  },
-  {
-   "id": "2026-11-29-oslo-ranking-1",
-   "dato": "2026-11-29",
-   "tittel": "Oslo ranking 1",
-   "sted": "Oslo",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/oslo-ranking-1/"
-  },
   {
    "id": "2026-12-03-finlandia-open",
    "dato": "2026-12-03",

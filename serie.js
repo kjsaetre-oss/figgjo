@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-11-28",
+ "oppdatert": "2026-11-29",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -424,6 +424,17 @@ const SERIE = {
    "tabell": [
     {
      "plass": "1",
+     "lag": "Stavanger 2",
+     "k": "6",
+     "v": "3",
+     "u": "1",
+     "t": "2",
+     "kamper": "30-30",
+     "sett": "112-109",
+     "p": "7"
+    },
+    {
+     "plass": "2",
      "lag": "Lye",
      "k": "3",
      "v": "3",
@@ -434,7 +445,18 @@ const SERIE = {
      "p": "6"
     },
     {
-     "plass": "2",
+     "plass": "3",
+     "lag": "Figgjo 3",
+     "k": "5",
+     "v": "3",
+     "u": "0",
+     "t": "2",
+     "kamper": "29-21",
+     "sett": "110-87",
+     "p": "6"
+    },
+    {
+     "plass": "4",
      "lag": "Stord 6",
      "k": "4",
      "v": "2",
@@ -445,37 +467,15 @@ const SERIE = {
      "p": "6"
     },
     {
-     "plass": "3",
-     "lag": "Stavanger 2",
-     "k": "4",
-     "v": "2",
-     "u": "1",
-     "t": "1",
-     "kamper": "19-21",
-     "sett": "76-78",
-     "p": "5"
-    },
-    {
-     "plass": "4",
-     "lag": "Figgjo 3",
-     "k": "3",
-     "v": "2",
-     "u": "0",
-     "t": "1",
-     "kamper": "18-12",
-     "sett": "67-52",
-     "p": "4"
-    },
-    {
      "plass": "5",
      "lag": "Stord 4",
-     "k": "2",
-     "v": "1",
+     "k": "4",
+     "v": "2",
      "u": "0",
-     "t": "1",
-     "kamper": "12-8",
-     "sett": "48-34",
-     "p": "2"
+     "t": "2",
+     "kamper": "21-19",
+     "sett": "82-76",
+     "p": "4"
     },
     {
      "plass": "6",
@@ -490,6 +490,17 @@ const SERIE = {
     },
     {
      "plass": "7",
+     "lag": "Stord 5",
+     "k": "5",
+     "v": "1",
+     "u": "0",
+     "t": "4",
+     "kamper": "18-32",
+     "sett": "82-105",
+     "p": "2"
+    },
+    {
+     "plass": "8",
      "lag": "Haugesund 3",
      "k": "3",
      "v": "0",
@@ -498,17 +509,6 @@ const SERIE = {
      "kamper": "12-18",
      "sett": "43-64",
      "p": "1"
-    },
-    {
-     "plass": "8",
-     "lag": "Stord 5",
-     "k": "3",
-     "v": "0",
-     "u": "0",
-     "t": "3",
-     "kamper": "9-21",
-     "sett": "50-68",
-     "p": "0"
     }
    ],
    "kamper": [
@@ -542,7 +542,7 @@ const SERIE = {
      "hjemme": "Figgjo 3",
      "borte": "Stord 5",
      "sted": "Stavangerhallen",
-     "resultat": ""
+     "resultat": "7-3"
     },
     {
      "dato": "2026-11-29",
@@ -550,7 +550,7 @@ const SERIE = {
      "hjemme": "Figgjo 3",
      "borte": "Stord 4",
      "sted": "Stavangerhallen",
-     "resultat": ""
+     "resultat": "4-6"
     },
     {
      "dato": "2026-12-05",
