@@ -1,22 +1,8 @@
 /* Hovedterminlisten fra bordtennis.no. Lages av oppdater-terminliste.py – ikke rediger for hånd. */
 const TERMINLISTE = {
- "oppdatert": "2026-11-29",
+ "oppdatert": "2026-12-06",
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
-  {
-   "id": "2026-12-03-finlandia-open",
-   "dato": "2026-12-03",
-   "tittel": "Finlandia Open",
-   "sted": "Finland",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/finlandia-open/"
-  },
-  {
-   "id": "2026-12-05-individuelt-divisjonspill2",
-   "dato": "2026-12-05",
-   "tittel": "Individuelt divisjonspill",
-   "sted": "Molde",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/individuelt-divisjonspill2/"
-  },
   {
    "id": "2026-12-12-km-i-agder",
    "dato": "2026-12-12",

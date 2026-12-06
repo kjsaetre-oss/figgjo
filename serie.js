@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-11-29",
+ "oppdatert": "2026-12-06",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -19,47 +19,47 @@ const SERIE = {
     },
     {
      "plass": "2",
-     "lag": "Sportsklubben Heros",
-     "k": "3",
-     "v": "2",
-     "u": "0",
+     "lag": "Laksevåg BTK 3",
+     "k": "6",
+     "v": "4",
+     "u": "1",
      "t": "1",
-     "kamper": "20-10",
-     "sett": "69-42",
-     "p": "4"
+     "kamper": "37-23",
+     "sett": "138-87",
+     "p": "9"
     },
     {
      "plass": "3",
-     "lag": "Bergen PIL",
-     "k": "2",
-     "v": "2",
+     "lag": "Sportsklubben Heros",
+     "k": "5",
+     "v": "4",
      "u": "0",
-     "t": "0",
-     "kamper": "14-6",
-     "sett": "45-31",
-     "p": "4"
+     "t": "1",
+     "kamper": "33-17",
+     "sett": "117-73",
+     "p": "8"
     },
     {
      "plass": "4",
-     "lag": "Laksevåg BTK 3",
-     "k": "3",
-     "v": "2",
-     "u": "0",
-     "t": "1",
-     "kamper": "18-12",
-     "sett": "65-46",
-     "p": "4"
+     "lag": "Bergen PIL",
+     "k": "5",
+     "v": "3",
+     "u": "2",
+     "t": "0",
+     "kamper": "32-18",
+     "sett": "107-81",
+     "p": "8"
     },
     {
      "plass": "5",
      "lag": "Rosseland BTK 2",
-     "k": "4",
+     "k": "6",
      "v": "2",
-     "u": "0",
-     "t": "2",
-     "kamper": "19-21",
-     "sett": "72-84",
-     "p": "4"
+     "u": "1",
+     "t": "3",
+     "kamper": "28-32",
+     "sett": "108-128",
+     "p": "5"
     },
     {
      "plass": "6",
@@ -75,23 +75,23 @@ const SERIE = {
     {
      "plass": "7",
      "lag": "Stavanger BTK",
-     "k": "4",
+     "k": "6",
      "v": "0",
      "u": "2",
-     "t": "2",
-     "kamper": "16-24",
-     "sett": "71-82",
+     "t": "4",
+     "kamper": "21-39",
+     "sett": "93-136",
      "p": "2"
     },
     {
      "plass": "8",
      "lag": "Figgjo BTK 2",
-     "k": "4",
+     "k": "6",
      "v": "0",
      "u": "2",
-     "t": "2",
-     "kamper": "14-26",
-     "sett": "63-89",
+     "t": "4",
+     "kamper": "20-40",
+     "sett": "88-135",
      "p": "2"
     }
    ],
@@ -134,7 +134,7 @@ const SERIE = {
      "hjemme": "Bergen PIL",
      "borte": "Figgjo BTK 2",
      "sted": "Bergen",
-     "resultat": ""
+     "resultat": "8-2"
     },
     {
      "dato": "2026-12-05",
@@ -142,7 +142,7 @@ const SERIE = {
      "hjemme": "Sportsklubben Heros",
      "borte": "Figgjo BTK 2",
      "sted": "Bergen",
-     "resultat": ""
+     "resultat": "6-4"
     },
     {
      "dato": "2026-12-06",
@@ -217,89 +217,89 @@ const SERIE = {
     {
      "plass": "1",
      "lag": "Rakkestad BTK",
-     "k": "4",
-     "v": "4",
+     "k": "6",
+     "v": "6",
      "u": "0",
      "t": "0",
-     "kamper": "30-10",
-     "sett": "104-46",
-     "p": "8"
+     "kamper": "46-14",
+     "sett": "157-66",
+     "p": "12"
     },
     {
      "plass": "2",
      "lag": "Rosseland BTK",
-     "k": "4",
-     "v": "3",
+     "k": "6",
+     "v": "5",
      "u": "0",
      "t": "1",
-     "kamper": "29-11",
-     "sett": "99-56",
-     "p": "6"
+     "kamper": "45-15",
+     "sett": "149-73",
+     "p": "10"
     },
     {
      "plass": "3",
      "lag": "Fornebu BTK 3",
-     "k": "4",
-     "v": "3",
+     "k": "6",
+     "v": "5",
      "u": "0",
      "t": "1",
-     "kamper": "25-15",
-     "sett": "86-73",
-     "p": "6"
+     "kamper": "41-19",
+     "sett": "136-101",
+     "p": "10"
     },
     {
      "plass": "4",
-     "lag": "Kobra BTK",
-     "k": "4",
+     "lag": "Trondheim BTK",
+     "k": "6",
      "v": "2",
      "u": "1",
-     "t": "1",
-     "kamper": "24-16",
-     "sett": "83-68",
+     "t": "3",
+     "kamper": "32-28",
+     "sett": "116-104",
      "p": "5"
     },
     {
      "plass": "5",
-     "lag": "Skien BTK",
-     "k": "4",
+     "lag": "Kobra BTK",
+     "k": "6",
      "v": "2",
-     "u": "0",
-     "t": "2",
-     "kamper": "18-22",
-     "sett": "75-86",
-     "p": "4"
+     "u": "1",
+     "t": "3",
+     "kamper": "32-28",
+     "sett": "121-111",
+     "p": "5"
     },
     {
      "plass": "6",
-     "lag": "Trondheim BTK",
-     "k": "4",
-     "v": "1",
-     "u": "1",
-     "t": "2",
-     "kamper": "18-22",
-     "sett": "70-79",
-     "p": "3"
+     "lag": "Skien BTK",
+     "k": "6",
+     "v": "2",
+     "u": "0",
+     "t": "4",
+     "kamper": "18-42",
+     "sett": "85-146",
+     "p": "4"
     },
     {
      "plass": "7",
-     "lag": "Figgjo BTK",
-     "k": "4",
-     "v": "0",
+     "lag": "Haugesund BTK",
+     "k": "6",
+     "v": "1",
      "u": "0",
-     "t": "4",
-     "kamper": "8-32",
-     "sett": "52-104",
-     "p": "0"
+     "t": "5",
+     "kamper": "14-46",
+     "sett": "79-157",
+     "p": "2"
     },
     {
      "plass": "8",
-     "lag": "Haugesund BTK",
-     "k": "4",
+     "lag": "Figgjo BTK",
+     "k": "6",
      "v": "0",
      "u": "0",
-     "t": "4",
-     "kamper": "8-32",
-     "sett": "52-109",
+     "t": "6",
+     "kamper": "12-48",
+     "sett": "71-156",
      "p": "0"
     }
    ],
@@ -342,7 +342,7 @@ const SERIE = {
      "hjemme": "Rosseland BTK",
      "borte": "Figgjo BTK",
      "sted": "Rosseland",
-     "resultat": ""
+     "resultat": "10-0"
     },
     {
      "dato": "2026-12-05",
@@ -350,7 +350,7 @@ const SERIE = {
      "hjemme": "Figgjo BTK",
      "borte": "Haugesund BTK",
      "sted": "Rosseland",
-     "resultat": ""
+     "resultat": "4-6"
     },
     {
      "dato": "2026-12-06",
@@ -370,7 +370,7 @@ const SERIE = {
     },
     {
      "dato": "2027-01-30",
-     "kl": "13.00",
+     "kl": "14.00",
      "hjemme": "Trondheim BTK",
      "borte": "Figgjo BTK",
      "sted": "Trondheim",
@@ -424,6 +424,28 @@ const SERIE = {
    "tabell": [
     {
      "plass": "1",
+     "lag": "Stord 6",
+     "k": "6",
+     "v": "3",
+     "u": "3",
+     "t": "0",
+     "kamper": "34-26",
+     "sett": "120-111",
+     "p": "9"
+    },
+    {
+     "plass": "2",
+     "lag": "Figgjo 3",
+     "k": "6",
+     "v": "3",
+     "u": "1",
+     "t": "2",
+     "kamper": "34-26",
+     "sett": "131-105",
+     "p": "7"
+    },
+    {
+     "plass": "3",
      "lag": "Stavanger 2",
      "k": "6",
      "v": "3",
@@ -434,36 +456,14 @@ const SERIE = {
      "p": "7"
     },
     {
-     "plass": "2",
-     "lag": "Lye",
-     "k": "3",
-     "v": "3",
-     "u": "0",
-     "t": "0",
-     "kamper": "21-9",
-     "sett": "72-42",
-     "p": "6"
-    },
-    {
-     "plass": "3",
-     "lag": "Figgjo 3",
-     "k": "5",
-     "v": "3",
-     "u": "0",
-     "t": "2",
-     "kamper": "29-21",
-     "sett": "110-87",
-     "p": "6"
-    },
-    {
      "plass": "4",
-     "lag": "Stord 6",
+     "lag": "Lye",
      "k": "4",
-     "v": "2",
-     "u": "2",
-     "t": "0",
-     "kamper": "22-18",
-     "sett": "78-75",
+     "v": "3",
+     "u": "0",
+     "t": "1",
+     "kamper": "24-16",
+     "sett": "87-66",
      "p": "6"
     },
     {
@@ -558,7 +558,7 @@ const SERIE = {
      "hjemme": "Figgjo 3",
      "borte": "Stord 6",
      "sted": "Figgjohallen",
-     "resultat": ""
+     "resultat": "5-5"
     },
     {
      "dato": "2027-01-04",
