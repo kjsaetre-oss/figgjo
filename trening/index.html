@@ -25417,7 +25417,7 @@ function getExercisePR(exerciseName) {
     });
     // Personlig hilsen fra coachen (dashbordet: «💌 Send hilsen»)
     let greeting = null;
-    (data.assignedTasks || []).filter(t => t.kind === "greeting" && t.coachUpdatedAt).forEach(t => {
+    (data.assignedTasks || []).filter(t => t.kind === "greeting" && t.coachUpdatedAt && !t.reply && !t.chat).forEach(t => {
       const tt = Date.parse(t.coachUpdatedAt);
       if (!tt || tt < cutoff || seen["g:" + t.id] === t.coachUpdatedAt) return;
       if (tt > Date.now()) return; // planlagt popup – vises først når tidspunktet er nådd
@@ -27621,6 +27621,12 @@ window.vkTeamMatchTasks = function () {
   .tp-nav #ptChat { position: relative; }
   .tp-nav #ptChat .dot { position: absolute; top: -1px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #e5352b; color: #ffffff; font: 800 11px/18px Inter, -apple-system, sans-serif; text-align: center; border: 2px solid #fffdfa; display: none; }
   .tp-nav #ptChat.unread .dot { display: block; }
+  /* Ulest melding: selve chat-boblen får farge, fylles og rister litt innimellom (2026-12-07) */
+  .tp-nav #ptChat.unread { color: #6f35b5 !important; }
+  .tp-nav #ptChat.unread .ic { background: #efe6fb !important; animation: ptcRing 3s ease-in-out infinite; }
+  .tp-nav #ptChat.unread svg path { fill: currentColor; fill-opacity: .22; stroke-width: 2.3; }
+  @keyframes ptcRing { 0%, 64%, 100% { transform: none; } 70% { transform: rotate(-13deg) scale(1.12); } 76% { transform: rotate(11deg) scale(1.12); } 82% { transform: rotate(-7deg) scale(1.06); } 88% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .tp-nav #ptChat.unread .ic { animation: none; } }
   .ptc { position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 99995; display: flex; flex-direction: column; background: #f4efe8; font-family: Inter, -apple-system, sans-serif; color: #2b2235;
     transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.9,.3,1); }
   .ptc.show { transform: none; }
@@ -27658,6 +27664,9 @@ window.vkTeamMatchTasks = function () {
 
   .ptc-push button.ptc-push-on { background: #c8102e; }
   .tp-nav #ptChat .dot { top: 0; background: #c8102e; }
+  .tp-nav #ptChat.unread { color: #c8102e !important; }
+  .tp-nav #ptChat.unread i { background: #fde8eb !important; animation: ptcRing 3s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .tp-nav #ptChat.unread i { animation: none; } }
   .ptc-row.me .ptc-b, .ptc-send { background: #c8102e !important; } .ptc-back { color: #c8102e !important; }
   .ptc { background: #f6f6f8; } .ptc-head, .ptc-bar { background: #fff; border-color: #ececf0; } .ptc-b { background: #e9e9ee; color: #14161b; } .ptc-in { background: #f6f6f8; border-color: #e3e3e8; color: #14161b; }
 </style><script>
@@ -27682,11 +27691,19 @@ window.vkTeamMatchTasks = function () {
     return server.concat(mine, pend).sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
   }
   function lastCoachAt() { var t = 0; server.forEach(function (x) { if (!x.me) t = Math.max(t, new Date(x.at).getTime()); }); return t; }
-  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); appBadge(0); }
+  // Bytter ordet under chat-boblen (siste tekstnode i knappen) – tom tekst gir det opprinnelige ordet tilbake
+  function navLabel(t) {
+    var node = null; for (var i = btn.childNodes.length - 1; i >= 0; i--) { var c = btn.childNodes[i]; if (c.nodeType === 3 && c.nodeValue.trim()) { node = c; break; } }
+    if (!node) return;
+    if (!btn.dataset.ptcLabel) btn.dataset.ptcLabel = node.nodeValue;
+    node.nodeValue = t || btn.dataset.ptcLabel;
+  }
+  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); navLabel(""); appBadge(0); }
   function checkUnread() {
     var seen = get(K_SEEN, 0), n = server.filter(function (x) { return !x.me && new Date(x.at).getTime() > seen; }).length;
     var dot = btn.querySelector(".dot"); if (dot) dot.textContent = n > 9 ? "9+" : String(n || "");
     btn.classList.toggle("unread", n > 0 && !wrap);
+    navLabel(n > 0 && !wrap ? (n > 1 ? n + " nye" : "Ny melding") : "");
     if (n > 0) btn.setAttribute("aria-label", "Chat – " + n + " nytt svar fra Kjetil"); else btn.setAttribute("aria-label", "Skriv til Kjetil");
     appBadge(wrap ? 0 : n);
   }
