@@ -37,6 +37,14 @@ const INNHOLD = {
   // Nyeste vises først uansett rekkefølge her. Dato: "ÅÅÅÅ-MM-DD"
   nyheter: [
     {
+      dato: "2026-12-08",
+      tittel: "Romjulsturnering i Figgjohallen søndag 27. desember",
+      tekst: "Søndag 27. desember inviterer vi til årets romjulsturnering i Figgjohallen – en sosial og konkurransefylt dag for spillere på alle nivåer!\n\nHallen åpner kl. 10.00, og vi starter kl. 11.00. Startavgiften er 220 kr, og da er stevnetier inkludert.\n\nDet blir rankingpuljer der alle møter alle, eller 4-mannspuljer der du etter første runde spiller videre mot spillere som endte på samme plass som deg. Det er 2 premier per klasse, og det spilles med hvite Stiga ***-baller. Turneringen følger rankingreglementet til Norges Bordtennisforbund, og alle deltakere må ha gyldig lisens.\n\nPåmelding skjer på bordtennislive.no eller på e-post til Kenneth Haugland: ff34@hotmail.com. Fristen er fredag 18. desember.\n\nVelkommen til en kjekk bordtennisdag i romjula! Hele innbydelsen finner du i PDF-en under.",
+      lenke: "dokumenter/romjulsturnering-2026-innbydelse.pdf",
+      lenketekst: "Les innbydelsen (PDF)",
+      bilder: ["bilder/spiller-tobias-sunde-2.jpg"],
+    },
+    {
       dato: "2026-11-18",
       tittel: "Kretsmesterskap Rogaland i Figgjohallen 12. desember",
       tekst: "Lørdag 12. desember arrangerer vi Kretsmesterskap Rogaland 2026 i Figgjohallen, og vi håper mange av klubbens spillere vil være med!\n\nDet spilles i to bolker, kl. 11.00 og kl. 15.00, med klasser for alle nivåer: åpne klasser, herrer/damer D, E og F, junior, gutter/piker 13 og 15, rekrutt og double. Hallen åpner kl. 10.00.\n\nPåmelding skjer på bordtennislive.no eller på e-post til Kenneth på ff34@hotmail.com innen fredag 4. desember. Alle født i 2013 eller tidligere må ha betalt spillerlisens.\n\nSom arrangør trenger vi hjelp fra alle i klubben. Det blir felles rigging fredag 11. desember og felles rydding etter turneringen på lørdag. Still opp om du kan – sammen gjør vi dette til en flott dag!\n\nHele innbydelsen finner du i PDF-en under.",
