@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-12-07",
+ "oppdatert": "2026-12-12",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -655,24 +655,24 @@ const SERIE = {
     {
      "plass": "3",
      "lag": "Varhaug",
-     "k": "5",
+     "k": "4",
      "v": "3",
      "u": "0",
-     "t": "2",
-     "kamper": "26-24",
-     "sett": "85-81",
+     "t": "1",
+     "kamper": "26-14",
+     "sett": "85-51",
      "p": "6"
     },
     {
      "plass": "4",
      "lag": "Lye 2",
-     "k": "5",
-     "v": "2",
+     "k": "4",
+     "v": "1",
      "u": "1",
      "t": "2",
-     "kamper": "25-25",
-     "sett": "89-84",
-     "p": "5"
+     "kamper": "15-25",
+     "sett": "59-84",
+     "p": "3"
     },
     {
      "plass": "5",
@@ -836,24 +836,24 @@ const SERIE = {
     {
      "plass": "3",
      "lag": "Varhaug",
-     "k": "5",
+     "k": "4",
      "v": "3",
      "u": "0",
-     "t": "2",
-     "kamper": "26-24",
-     "sett": "85-81",
+     "t": "1",
+     "kamper": "26-14",
+     "sett": "85-51",
      "p": "6"
     },
     {
      "plass": "4",
      "lag": "Lye 2",
-     "k": "5",
-     "v": "2",
+     "k": "4",
+     "v": "1",
      "u": "1",
      "t": "2",
-     "kamper": "25-25",
-     "sett": "89-84",
-     "p": "5"
+     "kamper": "15-25",
+     "sett": "59-84",
+     "p": "3"
     },
     {
      "plass": "5",

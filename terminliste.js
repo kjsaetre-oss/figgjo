@@ -1,15 +1,8 @@
 /* Hovedterminlisten fra bordtennis.no. Lages av oppdater-terminliste.py – ikke rediger for hånd. */
 const TERMINLISTE = {
- "oppdatert": "2026-12-09",
+ "oppdatert": "2026-12-12",
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
-  {
-   "id": "2026-12-12-km-i-agder",
-   "dato": "2026-12-12",
-   "tittel": "KM i Agder",
-   "sted": "Grimstad",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/km-i-agder/"
-  },
   {
    "id": "2026-12-12-km-oslo-og-akershus",
    "dato": "2026-12-12",
