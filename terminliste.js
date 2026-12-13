@@ -1,36 +1,8 @@
 /* Hovedterminlisten fra bordtennis.no. Lages av oppdater-terminliste.py – ikke rediger for hånd. */
 const TERMINLISTE = {
- "oppdatert": "2026-12-12",
+ "oppdatert": "2026-12-13",
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
-  {
-   "id": "2026-12-12-km-oslo-og-akershus",
-   "dato": "2026-12-12",
-   "tittel": "KM Oslo og Akershus",
-   "sted": "Lørenskog",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/km-oslo-og-akershus/"
-  },
-  {
-   "id": "2026-12-12-km-i-trondelag",
-   "dato": "2026-12-12",
-   "tittel": "KM i Trøndelag",
-   "sted": "Trondheim",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/km-i-trondelag/"
-  },
-  {
-   "id": "2026-12-12-km-i-hordaland",
-   "dato": "2026-12-12",
-   "tittel": "KM i Hordaland",
-   "sted": "Bergen",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/km-i-hordaland/"
-  },
-  {
-   "id": "2026-12-12-km-i-rogaland",
-   "dato": "2026-12-12",
-   "tittel": "KM i Rogaland",
-   "sted": "Figgjo",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/km-i-rogaland/"
-  },
   {
    "id": "2026-12-20-oslo-ranking-2",
    "dato": "2026-12-20",

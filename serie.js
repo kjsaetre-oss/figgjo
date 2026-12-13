@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-12-12",
+ "oppdatert": "2026-12-13",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -435,6 +435,17 @@ const SERIE = {
     },
     {
      "plass": "2",
+     "lag": "Lye",
+     "k": "6",
+     "v": "5",
+     "u": "0",
+     "t": "1",
+     "kamper": "37-23",
+     "sett": "133-95",
+     "p": "10"
+    },
+    {
+     "plass": "3",
      "lag": "Figgjo 3",
      "k": "6",
      "v": "3",
@@ -445,47 +456,36 @@ const SERIE = {
      "p": "7"
     },
     {
-     "plass": "3",
+     "plass": "4",
      "lag": "Stavanger 2",
-     "k": "6",
+     "k": "7",
      "v": "3",
      "u": "1",
-     "t": "2",
-     "kamper": "30-30",
-     "sett": "112-109",
+     "t": "3",
+     "kamper": "33-37",
+     "sett": "125-134",
      "p": "7"
-    },
-    {
-     "plass": "4",
-     "lag": "Lye",
-     "k": "4",
-     "v": "3",
-     "u": "0",
-     "t": "1",
-     "kamper": "24-16",
-     "sett": "87-66",
-     "p": "6"
     },
     {
      "plass": "5",
      "lag": "Stord 4",
-     "k": "4",
-     "v": "2",
+     "k": "6",
+     "v": "3",
      "u": "0",
-     "t": "2",
-     "kamper": "21-19",
-     "sett": "82-76",
-     "p": "4"
+     "t": "3",
+     "kamper": "32-28",
+     "sett": "121-111",
+     "p": "6"
     },
     {
      "plass": "6",
      "lag": "Randaberg",
-     "k": "4",
+     "k": "5",
      "v": "1",
      "u": "0",
-     "t": "3",
-     "kamper": "17-23",
-     "sett": "65-86",
+     "t": "4",
+     "kamper": "20-30",
+     "sett": "79-109",
      "p": "2"
     },
     {
@@ -597,7 +597,7 @@ const SERIE = {
      "kl": "11.00",
      "hjemme": "Stord 4",
      "borte": "Figgjo 3",
-     "sted": "Stavangerhallen",
+     "sted": "Stordhallen",
      "resultat": ""
     },
     {
