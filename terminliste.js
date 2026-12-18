@@ -297,5 +297,301 @@ const TERMINLISTE = {
    "sted": "Grimstad",
    "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/lia-kixen/"
   }
+ ],
+ "tidligere": [
+  {
+   "id": "res-34503",
+   "dato": "2026-12-14",
+   "tittel": "Figgjo juleavslutning",
+   "sted": ""
+  },
+  {
+   "id": "res-34497",
+   "dato": "2026-12-13",
+   "tittel": "KM Trøndelag - Lagturnering",
+   "sted": ""
+  },
+  {
+   "id": "res-34496",
+   "dato": "2026-12-13",
+   "tittel": "KM Trøndelag",
+   "sted": ""
+  },
+  {
+   "id": "res-34502",
+   "dato": "2026-12-12",
+   "tittel": "Kretsmesterskap Rogaland 2026",
+   "sted": ""
+  },
+  {
+   "id": "res-34500",
+   "dato": "2026-12-12",
+   "tittel": "KM Agder",
+   "sted": ""
+  },
+  {
+   "id": "res-34498",
+   "dato": "2026-12-12",
+   "tittel": "KRETSMESTERSKAP I HORDALAND 2026",
+   "sted": ""
+  },
+  {
+   "id": "res-34499",
+   "dato": "2026-12-05",
+   "tittel": "Individuelt divisjonspill Møre & Romsdal #2",
+   "sted": ""
+  },
+  {
+   "id": "res-34494",
+   "dato": "2026-11-30",
+   "tittel": "Trondheim Open Lørdag",
+   "sted": ""
+  },
+  {
+   "id": "res-34493",
+   "dato": "2026-11-30",
+   "tittel": "5. Divisjon November",
+   "sted": ""
+  },
+  {
+   "id": "res-34492",
+   "dato": "2026-11-30",
+   "tittel": "4. Divisjon November",
+   "sted": ""
+  },
+  {
+   "id": "res-34491",
+   "dato": "2026-11-30",
+   "tittel": "3. Divisjon November",
+   "sted": ""
+  },
+  {
+   "id": "res-34490",
+   "dato": "2026-11-30",
+   "tittel": "1. Divisjon November",
+   "sted": ""
+  },
+  {
+   "id": "res-34489",
+   "dato": "2026-11-30",
+   "tittel": "Stiga Liga Damer November",
+   "sted": ""
+  },
+  {
+   "id": "res-34488",
+   "dato": "2026-11-30",
+   "tittel": "Stiga Liga Herrer November",
+   "sted": ""
+  },
+  {
+   "id": "res-34486",
+   "dato": "2026-11-30",
+   "tittel": "Trondheim Open 2026 - Rankingklasser",
+   "sted": ""
+  },
+  {
+   "id": "res-34487",
+   "dato": "2026-11-29",
+   "tittel": "Trondheim Open 2026 - Corbillon Cup",
+   "sted": ""
+  },
+  {
+   "id": "res-34485",
+   "dato": "2026-11-29",
+   "tittel": "Oslo BTKs Sjokoladecup / Ranking",
+   "sted": ""
+  },
+  {
+   "id": "res-34482",
+   "dato": "2026-11-21",
+   "tittel": "Rekruttstevne november 2026",
+   "sted": ""
+  },
+  {
+   "id": "res-34484",
+   "dato": "2026-11-15",
+   "tittel": "Figgjorekrutten 3",
+   "sted": ""
+  },
+  {
+   "id": "res-34479",
+   "dato": "2026-11-14",
+   "tittel": "Individuelt Seriespill, Trondheim",
+   "sted": ""
+  },
+  {
+   "id": "res-34481",
+   "dato": "2026-11-14",
+   "tittel": "Heros Høstcup",
+   "sted": ""
+  },
+  {
+   "id": "res-34478",
+   "dato": "2026-11-10",
+   "tittel": "Klubbmesterskap Haugesund BTK 2026",
+   "sted": ""
+  },
+  {
+   "id": "res-34483",
+   "dato": "2026-11-07",
+   "tittel": "Havørna Cup høst 2026",
+   "sted": ""
+  },
+  {
+   "id": "res-34477",
+   "dato": "2026-10-31",
+   "tittel": "5 Divisjon Oktober",
+   "sted": ""
+  },
+  {
+   "id": "res-34476",
+   "dato": "2026-10-31",
+   "tittel": "4 Divisjon Oktober",
+   "sted": ""
+  },
+  {
+   "id": "res-34475",
+   "dato": "2026-10-31",
+   "tittel": "3 Divisjon Oktober",
+   "sted": ""
+  },
+  {
+   "id": "res-34474",
+   "dato": "2026-10-31",
+   "tittel": "2 Divisjon Oktober",
+   "sted": ""
+  },
+  {
+   "id": "res-34473",
+   "dato": "2026-10-31",
+   "tittel": "1 Divisjon Oktober",
+   "sted": ""
+  },
+  {
+   "id": "res-34466",
+   "dato": "2026-10-31",
+   "tittel": "Snakeliga 1 - 26/27",
+   "sted": ""
+  },
+  {
+   "id": "res-34464",
+   "dato": "2026-10-31",
+   "tittel": "Lye Ranking",
+   "sted": ""
+  },
+  {
+   "id": "res-34462",
+   "dato": "2026-10-26",
+   "tittel": "S18 Test Report",
+   "sted": ""
+  },
+  {
+   "id": "res-34470",
+   "dato": "2026-10-18",
+   "tittel": "Fjell Cup",
+   "sted": ""
+  },
+  {
+   "id": "res-34468",
+   "dato": "2026-10-18",
+   "tittel": "Region Cup 1 Øst",
+   "sted": ""
+  },
+  {
+   "id": "res-34467",
+   "dato": "2026-10-18",
+   "tittel": "Region Cup 1 Sør",
+   "sted": ""
+  },
+  {
+   "id": "res-34461",
+   "dato": "2026-10-17",
+   "tittel": "Individuelt Seriespill, Trondheim",
+   "sted": ""
+  },
+  {
+   "id": "res-34469",
+   "dato": "2026-10-16",
+   "tittel": "Rekruttstevne Heros",
+   "sted": ""
+  },
+  {
+   "id": "res-34465",
+   "dato": "2026-10-10",
+   "tittel": "Kobra Cup 2026",
+   "sted": ""
+  },
+  {
+   "id": "res-34452",
+   "dato": "2026-09-30",
+   "tittel": "5. Divisjon September",
+   "sted": ""
+  },
+  {
+   "id": "res-34451",
+   "dato": "2026-09-30",
+   "tittel": "4. Divisjon September 2026",
+   "sted": ""
+  },
+  {
+   "id": "res-34450",
+   "dato": "2026-09-30",
+   "tittel": "3. Divisjon September",
+   "sted": ""
+  },
+  {
+   "id": "res-34449",
+   "dato": "2026-09-26",
+   "tittel": "Individuelt Divisjonsspill Møre og Romsdal",
+   "sted": ""
+  },
+  {
+   "id": "res-34444",
+   "dato": "2026-09-26",
+   "tittel": "ZEE test",
+   "sted": ""
+  },
+  {
+   "id": "res-34447",
+   "dato": "2026-09-18",
+   "tittel": "Rekruttstevne September",
+   "sted": ""
+  },
+  {
+   "id": "res-34448",
+   "dato": "2026-09-18",
+   "tittel": "Stord Cup",
+   "sted": ""
+  },
+  {
+   "id": "res-34438",
+   "dato": "2026-09-13",
+   "tittel": "Sweden Star Hvaler Invest",
+   "sted": ""
+  },
+  {
+   "id": "res-34437",
+   "dato": "2026-09-06",
+   "tittel": "Individuelt Seriespill, Trøndelag",
+   "sted": ""
+  },
+  {
+   "id": "res-34446",
+   "dato": "2026-09-05",
+   "tittel": "Figgjo Høstranking",
+   "sted": ""
+  },
+  {
+   "id": "res-34436",
+   "dato": "2026-08-30",
+   "tittel": "Fornebu Open",
+   "sted": ""
+  },
+  {
+   "id": "res-34435",
+   "dato": "2026-08-15",
+   "tittel": "On & Offshore Rumble",
+   "sted": ""
+  }
  ]
 };
