@@ -37,6 +37,12 @@ const INNHOLD = {
   // Nyeste vises først uansett rekkefølge her. Dato: "ÅÅÅÅ-MM-DD"
   nyheter: [
     {
+      dato: "2026-12-14",
+      tittel: "Juleavslutning med klubbmesterskap og premier",
+      tekst: "Mandag 14. desember samlet vi oss til juleavslutning i Figgjohallen. Først spilte vi klubbmesterskap, og i finalen vant Kjetil mot Max. Etterpå samlet vi oss rundt bordene til mat og hyggelig prat.\n\nKvelden ble avsluttet med utdeling av årets klubbpremier:\n\n• Donaldprisen 2026: Kurt\n• Årets rekrutt 2026: Lukas\n• Best utvikling 2026: Max\n• Innsatspokalen 2026: Noah og Tobias\n• Klubbmester 2026: Kjetil\n\nGratulerer så mye til alle prisvinnerne, og takk til alle som har vært med på trening, i serien og på turneringer i år. God jul!\n\nFoto: Kjell Roar Bjørnsen",
+      bilder: ["bilder/juleavslutning-2026-5117.jpg", "bilder/juleavslutning-2026-5121.jpg", "bilder/juleavslutning-2026-5125.jpg", "bilder/juleavslutning-2026-5127.jpg", "bilder/juleavslutning-2026-5142.jpg", "bilder/juleavslutning-2026-5149.jpg", "bilder/juleavslutning-2026-5151.jpg", "bilder/juleavslutning-2026-5157.jpg"],
+    },
+    {
       dato: "2026-12-08",
       tittel: "Romjulsturnering i Figgjohallen søndag 27. desember",
       tekst: "Søndag 27. desember inviterer vi til årets romjulsturnering i Figgjohallen – en sosial og konkurransefylt dag for spillere på alle nivåer!\n\nHallen åpner kl. 10.00, og vi starter kl. 11.00. Startavgiften er 220 kr, og da er stevnetier inkludert.\n\nDet blir rankingpuljer der alle møter alle, eller 4-mannspuljer der du etter første runde spiller videre mot spillere som endte på samme plass som deg. Det er 2 premier per klasse, og det spilles med hvite Stiga ***-baller. Turneringen følger rankingreglementet til Norges Bordtennisforbund, og alle deltakere må ha gyldig lisens.\n\nPåmelding skjer på bordtennislive.no eller på e-post til Kenneth Haugland: ff34@hotmail.com. Fristen er fredag 18. desember.\n\nVelkommen til en kjekk bordtennisdag i romjula! Hele innbydelsen finner du i PDF-en under.",
@@ -216,6 +222,26 @@ const INNHOLD = {
   // Bildegalleri. Album med tittel, dato og bilder (bilde + valgfri tekst)
   // Eksempel: { tittel: "Klubbmesterskap", dato: "2026-10-05", bilder: [{ bilde: "bilder/km-1.jpg", tekst: "Finalen" }] }
   galleri: [
+    {
+      tittel: "Juleavslutningen 2026",
+      dato: "2026-12-14",
+      bilder: [
+        { bilde: "bilder/juleavslutning-2026-5117.jpg", tekst: "Klubbilde fra juleavslutningen 2026" },
+        { bilde: "bilder/juleavslutning-2026-5121.jpg", tekst: "Mat og hyggelig prat etter treningen" },
+        { bilde: "bilder/juleavslutning-2026-5125.jpg", tekst: "Donaldprisen 2026 gikk til Kurt" },
+        { bilde: "bilder/juleavslutning-2026-5126.jpg", tekst: "Kurt med Donaldprisen 2026" },
+        { bilde: "bilder/juleavslutning-2026-5127.jpg", tekst: "Årets rekrutt 2026: Lukas" },
+        { bilde: "bilder/juleavslutning-2026-5130.jpg", tekst: "Lukas med prisen for årets rekrutt" },
+        { bilde: "bilder/juleavslutning-2026-5137.jpg", tekst: "Pokalen for best utvikling 2026" },
+        { bilde: "bilder/juleavslutning-2026-5142.jpg", tekst: "Best utvikling 2026: Max" },
+        { bilde: "bilder/juleavslutning-2026-5143.jpg", tekst: "Max med pokalen for best utvikling" },
+        { bilde: "bilder/juleavslutning-2026-5140.jpg", tekst: "Kjetil med Innsatspokalen, klar for utdeling" },
+        { bilde: "bilder/juleavslutning-2026-5149.jpg", tekst: "Innsatspokalen 2026: Noah, sammen med Kjetil" },
+        { bilde: "bilder/juleavslutning-2026-5151.jpg", tekst: "Noah med Innsatspokalen 2026" },
+        { bilde: "bilder/juleavslutning-2026-5157.jpg", tekst: "Innsatspokalen 2026: Tobias" },
+        { bilde: "bilder/juleavslutning-2026-5158.jpg", tekst: "Tobias med Innsatspokalen 2026" },
+      ],
+    },
     {
       tittel: "Sommeravslutningen 2026",
       dato: "2026-06-16",
