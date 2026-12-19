@@ -1,6 +1,6 @@
 /* Tabell og kamper hentet fra bordtennislive.no. Lages av oppdater-serie.py – ikke rediger for hånd. */
 const SERIE = {
- "oppdatert": "2026-12-17",
+ "oppdatert": "2026-12-19",
  "lag": {
   "Figgjo 2": {
    "divisjon": "3. divisjon avd. E",
@@ -644,13 +644,13 @@ const SERIE = {
     {
      "plass": "2",
      "lag": "Figgjo 4",
-     "k": "3",
-     "v": "3",
+     "k": "4",
+     "v": "4",
      "u": "0",
      "t": "0",
-     "kamper": "24-6",
-     "sett": "79-37",
-     "p": "6"
+     "kamper": "34-6",
+     "sett": "109-39",
+     "p": "8"
     },
     {
      "plass": "3",
@@ -688,12 +688,12 @@ const SERIE = {
     {
      "plass": "6",
      "lag": "Figgjo 5",
-     "k": "4",
+     "k": "5",
      "v": "1",
      "u": "0",
-     "t": "3",
-     "kamper": "10-30",
-     "sett": "39-95",
+     "t": "4",
+     "kamper": "10-40",
+     "sett": "41-125",
      "p": "2"
     },
     {
@@ -747,7 +747,7 @@ const SERIE = {
      "hjemme": "Figgjo 5",
      "borte": "Figgjo 4",
      "sted": "Figgjohallen",
-     "resultat": ""
+     "resultat": "0-10"
     },
     {
      "dato": "2027-01-04",
@@ -825,13 +825,13 @@ const SERIE = {
     {
      "plass": "2",
      "lag": "Figgjo 4",
-     "k": "3",
-     "v": "3",
+     "k": "4",
+     "v": "4",
      "u": "0",
      "t": "0",
-     "kamper": "24-6",
-     "sett": "79-37",
-     "p": "6"
+     "kamper": "34-6",
+     "sett": "109-39",
+     "p": "8"
     },
     {
      "plass": "3",
@@ -869,12 +869,12 @@ const SERIE = {
     {
      "plass": "6",
      "lag": "Figgjo 5",
-     "k": "4",
+     "k": "5",
      "v": "1",
      "u": "0",
-     "t": "3",
-     "kamper": "10-30",
-     "sett": "39-95",
+     "t": "4",
+     "kamper": "10-40",
+     "sett": "41-125",
      "p": "2"
     },
     {
@@ -936,7 +936,7 @@ const SERIE = {
      "hjemme": "Figgjo 5",
      "borte": "Figgjo 4",
      "sted": "Figgjohallen",
-     "resultat": ""
+     "resultat": "0-10"
     },
     {
      "dato": "2027-01-04",
