@@ -1,6 +1,6 @@
 /* Hovedterminlisten fra bordtennis.no. Lages av oppdater-terminliste.py – ikke rediger for hånd. */
 const TERMINLISTE = {
- "oppdatert": "2026-12-19",
+ "oppdatert": "2026-12-20",
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
   {
@@ -299,6 +299,12 @@ const TERMINLISTE = {
   }
  ],
  "tidligere": [
+  {
+   "id": "res-34505",
+   "dato": "2026-12-19",
+   "tittel": "Oslo BTKs Ranking 19.12.26",
+   "sted": ""
+  },
   {
    "id": "res-34503",
    "dato": "2026-12-14",
