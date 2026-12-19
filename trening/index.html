@@ -26746,7 +26746,7 @@ window.vkTeamMatchTasks = function () {
   var FYS = { fysisk: 1, styrke: 1, kondisjon: 1 };   // eldre «styrke»/«kondisjon» regnes som fysisk trening
   var TT = { bordtennis: 1, kamp: 1 };   // teller som spilletid på belegget
   var SIDES = [["forhand", "Forhand"], ["baklengs", "Backhand"], ["blad", "Blad"]];
-  var LIFE = 250;                         // veiledende antall spilletimer før belegget bør byttes (Kjetil 2026-12-18)
+  var LIFE = 100;                         // veiledende antall spilletimer før belegget bør byttes (Kjetil 2026-12-18: 100 t)
   // Beleggfarge (2026-11-11): svart og rød i utgangspunktet – sidene skal ha hver sin farge
   var COLS = [["svart", "Svart", "#1b1b1f"], ["rod", "Rød", "#c8102e"]];
   var colHex = function (c) { var x = COLS.find(function (k) { return k[0] === c; }); return x ? x[2] : ""; };
