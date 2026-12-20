@@ -330,7 +330,7 @@
     box-shadow: 0 1px 2px rgba(20,22,27,.04), 0 14px 34px -18px rgba(20,22,27,.25); }
   .rk-hero { position: relative; padding: 16px 16px 14px; color: #fff; background: radial-gradient(120% 120% at 100% 0%, rgba(200,16,46,.55), rgba(200,16,46,0) 55%), linear-gradient(160deg, #1d2030, #0d0f16); }
   .rk-hero.rk-photo { min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end;
-    background: linear-gradient(0deg, #0d0f16 0%, rgba(13,15,22,.92) 34%, rgba(13,15,22,.35) 62%, rgba(13,15,22,.15) 100%), var(--rk-img) 68% 30%/cover no-repeat, #0d0f16; }
+    background: linear-gradient(0deg, #0d0f16 0%, rgba(13,15,22,.92) 34%, rgba(13,15,22,.35) 62%, rgba(13,15,22,.15) 100%), var(--rk-img) var(--rk-pos, 68% 30%)/cover no-repeat, #0d0f16; }
   .rk-hero.rk-photo::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #c8102e, #e0445a); }
   .rk-hero.rk-photo .rk-top { position: absolute; left: 16px; right: 16px; top: 14px; }
   .rk-hero.rk-photo .rk-top small { background: rgba(13,15,22,.55); padding: 4px 9px; border-radius: 999px; }
@@ -714,7 +714,7 @@
   .hr-tiles div:nth-child(3) { background: #eef0ff !important; } .hr-tiles div:nth-child(3) b { color: #4338ca; }
   .hr-bars i { background: linear-gradient(180deg, var(--c-red1), var(--c-red2)) !important; }
   /* Ranking: varmere bildekort og fargede fliser */
-  .rk-hero.rk-photo { background: linear-gradient(0deg, rgba(120,10,40,.96) 0%, rgba(150,15,50,.85) 30%, rgba(60,10,40,.25) 65%, rgba(0,0,0,.05) 100%), var(--rk-img) 68% 30%/cover no-repeat, #3a0a1c !important; }
+  .rk-hero.rk-photo { background: linear-gradient(0deg, rgba(120,10,40,.96) 0%, rgba(150,15,50,.85) 30%, rgba(60,10,40,.25) 65%, rgba(0,0,0,.05) 100%), var(--rk-img) var(--rk-pos, 68% 30%)/cover no-repeat, #3a0a1c !important; }
   .rk-tile:nth-child(6n+1) b { color: #e0183a; } .rk-tile:nth-child(6n+2) b { color: #4338ca; } .rk-tile:nth-child(6n+3) b { color: #0b9e83; }
   .rk-tile:nth-child(6n+4) b { color: #e5741a; } .rk-tile:nth-child(6n+5) b { color: #7c3aed; } .rk-tile:nth-child(6n+6) b { color: #e0183a; }
   .rk-ring { background: conic-gradient(#ff4d6d calc(var(--p) * 1%), #f0e7ea 0) !important; }
@@ -27393,7 +27393,10 @@ window.vkTeamMatchTasks = function () {
     var ranks = [[p.plass ? "#" + fmtN(p.plass) : "–", "i Norge"], [p.plassVest ? "#" + p.plassVest : "–", "Region Vest"]];
     ranks.push(kl ? ["#" + kl.plass, esc(kl.klasse) + "<br>av " + kl.av] : [p.plassKlubb ? "#" + p.plassKlubb : "–", "i klubben"]);
     var form = ev.slice(0, 5).reverse();
-    var photo = p.bilde ? ' rk-photo" style="--rk-img:url(\'' + esc(p.bilde) + '\')' : "";
+    // Utsnitt per bilde når standard (68% 30%) kutter ansiktet
+    var RK_POS = { "spiller-arian-myrbakk.jpg": "50% 17%" };
+    var rkPos = p.bilde ? RK_POS[String(p.bilde).split("/").pop()] : "";
+    var photo = p.bilde ? ' rk-photo" style="--rk-img:url(\'' + esc(p.bilde) + '\')' + (rkPos ? ';--rk-pos:' + rkPos : '') : "";
     // Eget bilde i hilsenen øverst også
     try {
 

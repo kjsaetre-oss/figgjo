@@ -4,13 +4,6 @@ const TERMINLISTE = {
  "kilde": "https://bordtennis.no/hovedterminliste-2026-2027/",
  "turneringer": [
   {
-   "id": "2026-12-20-oslo-ranking-2",
-   "dato": "2026-12-20",
-   "tittel": "Oslo ranking 2",
-   "sted": "Oslo",
-   "lenke": "https://bordtennis.no/hovedterminliste-2026-2027/oslo-ranking-2/"
-  },
-  {
    "id": "2026-12-26-romjulscup",
    "dato": "2026-12-26",
    "tittel": "Romjulscup",
