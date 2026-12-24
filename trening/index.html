@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#c8102e">
@@ -366,7 +366,7 @@
   /* Meny nederst */
   body.tl-standalone { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
   .tp-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
-    background: rgba(255,255,255,.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid #e6e7eb;
+    background: #fff; border-top: 1px solid #e6e7eb;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px -16px rgba(20,22,27,.35); }
   .tp-nav button { min-width: 0; border: 0; background: none; display: grid; justify-items: center; gap: 2px; padding: 4px 1px; font: 700 10px -apple-system, sans-serif; letter-spacing: -.01em; color: #646973; white-space: nowrap; overflow: hidden; }
   .tp-nav button i { font-style: normal; font-size: 20px; line-height: 1.1; filter: grayscale(1); opacity: .7; }
@@ -467,7 +467,8 @@
   .th-tiles b { display: block; font: 800 26px/1.15 "Outfit", -apple-system, sans-serif; margin: 2px 0; }
   .th-tiles em { font-style: normal; font-size: 11.5px; font-weight: 800; color: #c8102e; }
   /* Meny */
-  .tp-nav { background: rgba(255,255,255,.96) !important; border-top: 1px solid #ececf0 !important; box-shadow: 0 -6px 20px rgba(20,22,27,.05); }
+  body.tp-skriver .tp-nav { display: none !important; }   /* tastaturet er oppe */
+  .tp-nav { background: #fff !important; border-top: 1px solid #ececf0 !important; box-shadow: 0 -6px 20px rgba(20,22,27,.05); }
   .tp-nav button { font-size: 10.5px !important; }
   /* ── Finpuss (2026-11-12) ── */
   body.tl-standalone { -webkit-font-smoothing: antialiased; }
@@ -765,6 +766,23 @@
   /* Treningsmodus: ingen matdel */
   .tl-standalone .vk-sec[data-sec="Mat"] { display: none !important; }
 </style>
+<!-- tl-zoom-av: ingen zoom i appen (2026-12-16) -->
+<style id="tl-zoom-av">
+*{touch-action:manipulation}
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
+</style>
+<script>
+(function(){if(window.__tlZoomAv)return;window.__tlZoomAv=1;
+var V="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no";
+try{var ms=document.querySelectorAll('meta[name="viewport"]');
+if(!ms.length){var m=document.createElement("meta");m.name="viewport";(document.head||document.documentElement).appendChild(m);ms=[m];}
+for(var i=0;i<ms.length;i++){var c=ms[i].getAttribute("content")||"";ms[i].setAttribute("content",V+(/viewport-fit=cover/.test(c)?", viewport-fit=cover":""));}}catch(e){}
+function no(e){if(e.cancelable)e.preventDefault();}
+document.addEventListener("gesturestart",no,{passive:false});
+document.addEventListener("gesturechange",no,{passive:false});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)no(e);},{passive:false});
+})();
+</script>
 </head>
 <body class="tl-standalone tl-brand-figgjo">
 <header class="tp-head"><span class="tp-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="18.5" cy="12.5" r="8.5" fill="#fff"/><path d="M12.6 18.6L6.8 25.4" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="7" cy="8" r="2.9" fill="#ffd5da"/></svg></span><span class="tp-brand"><b>BT-coach</b><em>Figgjo BTK</em></span><small id="tpWho">BT-coach</small><button type="button" class="tp-refresh" id="tpRefresh" aria-label="Oppdater" title="Hent det nyeste">↻</button></header>
@@ -7819,6 +7837,47 @@ var DPP_IMG = [
     if (!vkSoundOn()) return;
     try { vkBeep(880, 0, 0.16, 0.45); vkBeep(880, 0.22, 0.16, 0.45); vkBeep(1320, 0.44, 0.42, 0.5); } catch (e) {}
   }
+
+  // Tidtakere og dvale (2026-12-24): alle tidtakere regner fra klokka, ikke fra antall tikk, så tiden er riktig
+  // når telefonen våkner. Skjermen holdes på mens en tidtaker går, og ellers i økta til den har ligget urørt i 10 min.
+  let vkWakeLock = null, vkWakeBusy = false, vkLastTouch = Date.now();
+  const vkAwakeWhy = new Set(), vkRunning = new Set();
+  function vkAwakeWanted() {
+    if (document.visibilityState !== "visible") return false;
+    for (const w of vkAwakeWhy) if (w !== "okt") return true;
+    return vkAwakeWhy.has("okt") && Date.now() - vkLastTouch < 10 * 60 * 1000;
+  }
+  async function vkAwakeSync() {
+    if (vkWakeBusy || !navigator.wakeLock) return;
+    const want = vkAwakeWanted();
+    if (want === !!vkWakeLock) return;
+    vkWakeBusy = true;
+    let ok = true;
+    try {
+      if (want) {
+        const w = await navigator.wakeLock.request("screen");
+        vkWakeLock = w;
+        w.addEventListener("release", () => { if (vkWakeLock === w) vkWakeLock = null; });
+      } else { const w = vkWakeLock; vkWakeLock = null; await w.release(); }
+    } catch (e) { ok = false; }
+    vkWakeBusy = false;
+    if (ok && vkAwakeWanted() !== want) vkAwakeSync();
+  }
+  function vkAwake(why, on) { if (on) vkAwakeWhy.add(why); else vkAwakeWhy.delete(why); vkAwakeSync(); }
+  // tick kjøres hvert kvarte sekund, og med en gang telefonen våkner
+  function vkRunTimer(tick) {
+    const r = { tick, iv: setInterval(tick, 250) };
+    vkRunning.add(r); vkAwake(r, true);
+    return r;
+  }
+  function vkStopTimer(r) { if (!r) return; clearInterval(r.iv); vkRunning.delete(r); vkAwake(r, false); }
+  window.vkTimerActive = () => vkRunning.size > 0 || document.documentElement.classList.contains("vkf-open");
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    vkLastTouch = Date.now(); vkAwakeSync();
+    Array.from(vkRunning).forEach(r => { if (vkRunning.has(r)) r.tick(); });
+  });
+  document.addEventListener("pointerdown", () => { vkLastTouch = Date.now(); if (vkAwakeWhy.size) { vkAwakeSync(); if (vkRunning.size) vkAudioUnlock(); } }, { passive: true, capture: true });
 
   function playPling() {
     try {
@@ -21731,21 +21790,24 @@ function getExercisePR(exerciseName) {
     const cfg = labels || { start: "\u23f1 Start pause", done: "\u2713 Pause ferdig" };
 
     if (activeRestTimers[timerId]) {
-      clearInterval(activeRestTimers[timerId]);
+      vkStopTimer(activeRestTimers[timerId]);
       delete activeRestTimers[timerId];
     }
 
+    const endAt = Date.now() + totalSeconds * 1000;
     let remaining = totalSeconds;
     btn.classList.add("running");
     btn.classList.remove("done");
     btn.textContent = `\u23f1 ${formatTimerSeconds(remaining)}`;
 
     vkAudioUnlock();
-    activeRestTimers[timerId] = setInterval(() => {
-      remaining -= 1;
+    activeRestTimers[timerId] = vkRunTimer(() => {
+      const left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      if (left === remaining) return;
+      remaining = left;
       if (remaining > 0 && remaining <= 3) vkTick();
       if (remaining <= 0) {
-        clearInterval(activeRestTimers[timerId]);
+        vkStopTimer(activeRestTimers[timerId]);
         delete activeRestTimers[timerId];
         btn.classList.remove("running");
         btn.classList.add("done");
@@ -21758,7 +21820,7 @@ function getExercisePR(exerciseName) {
         return;
       }
       btn.textContent = `\u23f1 ${formatTimerSeconds(remaining)}`;
-    }, 1000);
+    });
   }
 
   // ---- Stoppeklokke (tar tiden p\u00e5 selve \u00f8velsen, teller oppover) ----------
@@ -21769,22 +21831,21 @@ function getExercisePR(exerciseName) {
 
   function toggleStopwatch(timerId, btn, onStop) {
     if (activeStopwatches[timerId]) {
-      clearInterval(activeStopwatches[timerId].interval);
-      const elapsed = activeStopwatches[timerId].elapsed;
+      vkStopTimer(activeStopwatches[timerId].interval);
+      const elapsed = Math.floor((Date.now() - activeStopwatches[timerId].startAt) / 1000);
       delete activeStopwatches[timerId];
       btn.classList.remove("running");
       btn.textContent = `\u23f1 Ta tiden (siste: ${formatTimerSeconds(elapsed)})`;
       if (onStop) onStop(elapsed);
       return;
     }
-    const state = { interval: null, elapsed: 0 };
+    const state = { interval: null, startAt: Date.now() };
     activeStopwatches[timerId] = state;
     btn.classList.add("running");
     btn.textContent = "\u23f1 0s (trykk for \u00e5 stoppe)";
-    state.interval = setInterval(() => {
-      state.elapsed += 1;
-      btn.textContent = `\u23f1 ${formatTimerSeconds(state.elapsed)} (trykk for \u00e5 stoppe)`;
-    }, 1000);
+    state.interval = vkRunTimer(() => {
+      btn.textContent = `\u23f1 ${formatTimerSeconds(Math.floor((Date.now() - state.startAt) / 1000))} (trykk for \u00e5 stoppe)`;
+    });
   }
 
   function exerciseProgressKey(item, date) {
@@ -22398,13 +22459,14 @@ function getExercisePR(exerciseName) {
           countdownBtn.textContent = idleLabel();
           let cd = null; // { timer, left, phase: "hold" | "pause", set }
           const stopCountdown = () => {
-            if (cd && cd.timer) clearInterval(cd.timer);
+            if (cd && cd.timer) vkStopTimer(cd.timer);
             cd = null;
             countdownBtn.classList.remove("running", "resting");
             countdownBtn.textContent = idleLabel();
           };
           const runPhase = (phase, seconds, setIdx) => {
-            cd = { phase, left: seconds, set: setIdx, timer: null };
+            cd = { phase, left: seconds, endAt: Date.now() + seconds * 1000, set: setIdx, timer: null };
+            const me = cd;
             countdownBtn.classList.toggle("running", phase === "hold");
             countdownBtn.classList.toggle("resting", phase === "pause");
             const paint = () => {
@@ -22413,11 +22475,12 @@ function getExercisePR(exerciseName) {
                 : `Pause \u2013 ${/per side/i.test(ex.tip || "") || perSideLabel(ex.name) ? "bytt side" : "neste sett"} ${formatTimerSeconds(cd.left)}`;
             };
             paint();
-            cd.timer = setInterval(async () => {
-              if (!countdownBtn.isConnected) { clearInterval(cd.timer); cd = null; return; }
-              cd.left -= 1;
-              if (cd.left > 0) { paint(); return; }
-              clearInterval(cd.timer);
+            cd.timer = vkRunTimer(() => {
+              if (cd !== me) { vkStopTimer(me.timer); return; }
+              if (!countdownBtn.isConnected) { vkStopTimer(cd.timer); cd = null; return; }
+              const left = Math.max(0, Math.ceil((cd.endAt - Date.now()) / 1000));
+              if (left > 0) { if (left !== cd.left) { cd.left = left; paint(); } return; }
+              vkStopTimer(cd.timer);
               if (phase === "hold") {
                 playPling();
                 try { if (navigator.vibrate) navigator.vibrate(200); } catch (e) {}
@@ -24372,19 +24435,21 @@ function getExercisePR(exerciseName) {
     const started = exercises.some((ex, i) => getSetDoneSet(item, viewedDate, i).size > 0);
     if (started || isItemDoneOnDate(item, viewedDate)) vkfRenderWorkout(); else vkfRenderIntro();
     clearInterval(vkf.clock);
+    vkLastTouch = Date.now(); vkAwake("okt", true);
     vkf.clock = setInterval(() => {
+      vkAwakeSync();
       const c = document.getElementById("vkfClock");
       if (!c || !vkf) return;
       const s = Math.floor((Date.now() - vkf.start) / 1000);
       c.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
     }, 1000);
   }
-  let vkfWakeLock = null;
   function closeFocusWorkout() {
     if (!vkf) return;
     vkfTimerStop();
     clearInterval(vkf.clock);
-    clearInterval(vkf.restT);
+    vkStopTimer(vkf.restT);
+    vkAwake("okt", false);
     vkf = null;
     const root = vkfRoot();
     root.classList.remove("show");
@@ -24880,36 +24945,31 @@ function getExercisePR(exerciseName) {
     vkDoneSignal();
     if (vkfSetsDone(vkf.cur).has(set)) vkfRenderWorkout(); else vkfCompleteSet(set);
   }
-  async function vkfKeepAwake(on) {
-    try {
-      if (on && navigator.wakeLock && !vkfWakeLock) vkfWakeLock = await navigator.wakeLock.request("screen");
-      else if (!on && vkfWakeLock) { const w = vkfWakeLock; vkfWakeLock = null; await w.release(); }
-    } catch (e) { vkfWakeLock = null; }
-  }
   function vkfTimerStart() {
     const v = vkf.vals[vkf.cur][vkf.active];
     const total = Number(v && v.reps) || 0;
     if (!total) return;
     vkAudioUnlock();
-    vkf.timer = { ex: vkf.cur, set: vkf.active, total, endAt: Date.now() + total * 1000, pausedLeft: null, t: setInterval(vkfTimerTick, 250) };
-    vkfKeepAwake(true);
+    vkf.timer = { ex: vkf.cur, set: vkf.active, total, endAt: Date.now() + total * 1000, pausedLeft: null, t: vkRunTimer(vkfTimerTick) };
     vkfRenderWorkout();
   }
   function vkfTimerStop() {
     if (!vkf || !vkf.timer) return;
-    clearInterval(vkf.timer.t);
+    vkStopTimer(vkf.timer.t);
     vkf.timer = null;
-    vkfKeepAwake(false);
   }
   function vkfStartRest(sec, nextHtml, after) {
-    clearInterval(vkf.restT);
+    vkStopTimer(vkf.restT);
     vkf.restLeft = vkf.restTotal = Math.max(5, sec);
+    vkf.restEnd = Date.now() + vkf.restTotal * 1000;
     vkf.afterRest = after || null;
     vkf.restNext = nextHtml;
     vkfPaintRest(true);
-    vkf.restT = setInterval(() => {
+    vkf.restT = vkRunTimer(() => {
       if (!vkf) return;
-      vkf.restLeft--;
+      const left = Math.max(0, Math.ceil((vkf.restEnd - Date.now()) / 1000));
+      if (left === vkf.restLeft) return;
+      vkf.restLeft = left;
       if (vkf.restLeft > 0 && vkf.restLeft <= 3) vkTick();
       if (vkf.restLeft <= 0) {
         vkDoneSignal();
@@ -24917,7 +24977,7 @@ function getExercisePR(exerciseName) {
         return;
       }
       vkfPaintRest(false);
-    }, 1000);
+    });
   }
   function vkfPaintRest(open) {
     const rest = document.getElementById("vkfRest");
@@ -24930,7 +24990,7 @@ function getExercisePR(exerciseName) {
   }
   function vkfStopRest() {
     if (!vkf) return;
-    clearInterval(vkf.restT); vkf.restT = null; vkf.afterRest = null;
+    vkStopTimer(vkf.restT); vkf.restT = null; vkf.afterRest = null;
     const rest = document.getElementById("vkfRest");
     if (rest) rest.classList.remove("show");
   }
@@ -25268,8 +25328,8 @@ function getExercisePR(exerciseName) {
     if (a === "timer-pause") {
       const tm = vkf.timer;
       if (!tm) return;
-      if (tm.pausedLeft != null) { tm.endAt = Date.now() + tm.pausedLeft * 1000; tm.pausedLeft = null; vkfKeepAwake(true); }
-      else { tm.pausedLeft = vkfTimerLeft(); vkfKeepAwake(false); }
+      if (tm.pausedLeft != null) { tm.endAt = Date.now() + tm.pausedLeft * 1000; tm.pausedLeft = null; vkAwake(tm.t, true); }
+      else { tm.pausedLeft = vkfTimerLeft(); vkAwake(tm.t, false); }
       vkfRenderWorkout();
       return;
     }
@@ -25289,8 +25349,8 @@ function getExercisePR(exerciseName) {
       await vkfFinish();
       return;
     }
-    if (a === "rest-plus") { vkf.restLeft += 15; vkf.restTotal = Math.max(vkf.restTotal, vkf.restLeft); vkfPaintRest(false); return; }
-    if (a === "rest-minus") { vkf.restLeft = Math.max(1, vkf.restLeft - 15); vkfPaintRest(false); return; }
+    if (a === "rest-plus") { vkf.restLeft += 15; vkf.restEnd += 15000; vkf.restTotal = Math.max(vkf.restTotal, vkf.restLeft); vkfPaintRest(false); return; }
+    if (a === "rest-minus") { vkf.restLeft = Math.max(1, vkf.restLeft - 15); vkf.restEnd = Date.now() + vkf.restLeft * 1000; vkfPaintRest(false); return; }
     if (a === "rest-skip") { vkfEndRest(); return; }
   }
   (function wireWorkoutView() {
@@ -25543,6 +25603,7 @@ function getExercisePR(exerciseName) {
   let refreshBusy = false;
   let lastRefreshAt = Date.now();
   function isUserBusy() {
+    if (vkRunning.size) return true;   // ikke tegn siden på nytt midt i en tidtaker
     const a = document.activeElement;
     if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
     return [...document.querySelectorAll(".show")].some(el => /modal|sheet|edit|menu|popup/i.test(String(el.className)));
@@ -26564,6 +26625,24 @@ function getExercisePR(exerciseName) {
   var start = "hjem"; try { start = sessionStorage.getItem("tp_view") || "hjem"; } catch (e) {}
   window.tpGo(start, { keepScroll: true });
   nav.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) window.tpGo(b.dataset.go); });
+  // Menyen ble liggende midt på skjermen på mobil (2026-12-24): den skjules mens tastaturet er oppe, og når det
+  // lukkes, rettes siden opp hvis iPhone har latt den bli stående forskjøvet.
+  (function () {
+    var vv = window.visualViewport; if (!vv) return;
+    var bredde = 0, hoyest = 0, t = 0;
+    function felt() { var a = document.activeElement; return !!a && (a.isContentEditable || a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && !/^(checkbox|radio|range|color|file|button|submit)$/.test(a.type))); }
+    function sjekk() {
+      if (Math.abs(window.innerWidth - bredde) > 40) { bredde = window.innerWidth; hoyest = 0; }
+      var h = vv.height * (vv.scale || 1); if (h > hoyest) hoyest = h;
+      var oppe = felt() && h < hoyest - 140;
+      document.body.classList.toggle("tp-skriver", oppe);
+      if (!oppe && !felt() && vv.offsetTop > 1 && (vv.scale || 1) < 1.02) { var y = window.scrollY; window.scrollTo(0, y > 0 ? y - 1 : 1); window.scrollTo(0, y); }
+    }
+    function snart() { clearTimeout(t); t = setTimeout(sjekk, 60); }
+    vv.addEventListener("resize", snart); document.addEventListener("focusin", snart);
+    document.addEventListener("focusout", function () { snart(); setTimeout(sjekk, 400); });
+    window.addEventListener("pageshow", snart); sjekk();
+  })();
   // Skjul faner uten innhold (f.eks. Ranking når spilleren ikke står på rankingen)
   function sync() {
     var has = function (ids) { return ids.some(function (id) { var e = document.getElementById(id); return e && !e.hidden; }); };
@@ -27936,7 +28015,8 @@ window.vkTeamMatchTasks = function () {
     if (x.media && x.media.data) return tlMediaHtml(x.media.kind, x.media.data);
     if (!mm) {   // «Svar på: «…»» øverst (tl-chat-svar-pa.sql) vises som et lite sitat
       var q = t.match(/^Svar på: «([\s\S]*?)»\n/);
-      return q ? '<span class="ptc-q"><b>Du skrev</b>' + esc(q[1]) + '</span>' + esc(t.slice(q[0].length)) : esc(t);
+      var qk = q && (/^Fullført: /.test(q[1]) ? 'Du fullførte' : /^Matbildet ditt/.test(q[1]) ? 'Bildet ditt' : 'Du skrev');
+      return q ? '<span class="ptc-q"><b>' + qk + '</b>' + esc(q[1].replace(/^Fullført: |^Matbildet ditt\s*·?\s*/, '') || 'Matbilde') + '</span>' + esc(t.slice(q[0].length)) : esc(t);
     }
     var id = mm[1], c = MEDIA[id];
     return '<span class="ptc-media" data-mid="' + id + '">' + (c ? tlMediaHtml(c.kind, c.data) : '<span class="ptc-ph">' + esc(t.replace(mm[0], "")) + '</span>') + '</span>';
@@ -28305,6 +28385,8 @@ window.vkTeamMatchTasks = function () {
   nav.serviceWorker.addEventListener("message", function (e) {
     var t = e.data && e.data.type;
     if (t === "tl-push" && window.ptChatReload) window.ptChatReload();
+    var mal = t === "tl-open-chat" && /[?&]mal=([\w-]+)/.exec(e.data.url || "");
+    if (mal) { if (!(window.tlMalApne && window.tlMalApne(mal[1]))) location.assign(e.data.url); return; }
     if (t === "tl-open-chat" && window.ptOpenChat) window.ptOpenChat(e.data.url || "");
   });
   // Har kunden slått på før: hold adressen oppdatert (maks én gang i døgnet)
